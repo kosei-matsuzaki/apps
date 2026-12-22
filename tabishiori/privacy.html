@@ -84,7 +84,7 @@
 <body>
 <main>
 <h1>プライバシーポリシー(タビシオリ)</h1>
-<p>最終更新: 2026-12-22(2.0.0 にあわせて地図・検索の接続先を Apple に改めました)</p>
+<p>最終更新: 2026-12-22(2.1.0 にあわせて為替レートの取得先を足しました)</p>
 <h2>はじめに</h2>
 <p>タビシオリ(以下「本アプリ」)は、旅行のしおりを作るためのアプリです。</p>
 <p>本アプリは、<strong>利用者を識別する情報を収集しません</strong>。
@@ -268,9 +268,14 @@
 <td>予定に登録した場所の座標と日付</td>
 </tr>
 <tr>
-<td>Frankfurter(api.frankfurter.app)</td>
+<td>Frankfurter(api.frankfurter.dev)</td>
 <td>為替レートの取得</td>
-<td>通貨コード2つ(例: <code>JPY</code>, <code>TWD</code>)</td>
+<td>通貨コード2つ(例: <code>JPY</code>, <code>USD</code>)</td>
+</tr>
+<tr>
+<td>jsDelivr(cdn.jsdelivr.net。fawazahmed0/currency-api の配布先)</td>
+<td>Frankfurter に無い通貨(台湾ドル・ベトナムドンなど)の為替レートの取得</td>
+<td>通貨コード1つ(例: <code>TWD</code>)</td>
 </tr>
 </tbody>
 </table></div>
@@ -280,10 +285,13 @@
 <li>Apple のプライバシーポリシー: https://www.apple.com/jp/legal/privacy/</li>
 <li>Open-Meteo の利用条件: https://open-meteo.com/en/terms</li>
 <li>Frankfurter について: https://frankfurter.dev</li>
+<li>jsDelivr のプライバシーポリシー: https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net</li>
 </ul>
-<p><strong>為替レートの取得は、費用を記録するときに、そのしおりでまだレートの無い通貨を
-選んだときだけ</strong>、1回自動で行われます。
-送信されるのは<strong>通貨コード2つだけ</strong>で、しおりの中身も行き先も送信しません。
+<p><strong>為替レートの取得は、そのしおりでまだレートの無い通貨があるときだけ</strong>自動で行われます。
+行うのは、しおりを開いたとき(圏外の旅先でも費用を記録できるよう、先に取得してこの端末に保存します。
+半日以内に取得したものがあれば行いません)と、費用を記録するときにその通貨を選んだときです。
+まず Frankfurter に問い合わせ、そこに無い通貨のときだけ jsDelivr に問い合わせます。
+送信されるのは<strong>通貨コードだけ</strong>で、しおりの中身は送信しません(通貨コードから、おおよその行き先の国が分かることはあります)。
 取得したレートは入力欄に入るだけで、そのあと手で書き換えられます。
 自国通貨や、すでにレートを決めた通貨では、この通信は行われません。</p>
 <p><strong>天気の表示はしおりごとにオフにできます</strong>(しおりの「その他」→ 予定に天気を表示)。
